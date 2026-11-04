@@ -1,319 +1,60 @@
-I think we should make this a real artifact for the project. Not "notes," but the document that defines the brand.
+# Recovery Community: client
 
-I'd structure it something like this:
+React frontend for Recovery Community, a members-only platform for an established peer-support recovery community moving off Facebook. The community wanted a home it owns, with membership admission, moderation and privacy it controls.
 
-Recovery Community Platform
-Brand Vision & Creative Direction
-Working Draft v1
-1. Executive Summary
-What we're building.
-Why it exists.
-The emotional goal.
-2. The Problem
+**Status:** preparing for a private beta. The platform runs end to end and is being hardened before the community moves over. The server repo's [security overview](https://github.com/emillerjones/recovery-community-server/blob/main/SECURITY_OVERVIEW.md) lists what is in place and what still needs to happen before a full launch.
 
-Most recovery organizations focus on quitting.
+Backend: [recovery-community-server](https://github.com/emillerjones/recovery-community-server) (Express, PostgreSQL, Socket.IO).
 
-This platform focuses on maintaining recovery.
+## What it does
 
-The product isn't cannabis.
+**Public site:** home, member stories, our story, community, guidelines, resources, FAQ, discount links, donations, contact and privacy pages. Owners edit most of this content (home, our story, guidelines, resources, FAQ, discount links) through admin editors, so it isn't hard-coded.
 
-The product isn't treatment.
+**Joining:** registration with email verification and password reset. New accounts wait for admission by staff before they can see anything inside the community.
 
-The product is community.
+**Members-only community**
+- **Forum:** threaded replies, reactions, @mentions, tags, photos, polls, and content reports.
+- **Direct messages:** paginated conversations with photo attachments.
+- **The Lounge:** real-time community chat over Socket.IO. New messages are screened by the OpenAI moderation API and queued for staff review; moderation never removes anything on its own.
+- **Notifications:** real-time bells for activity, messages and staff alerts.
+- **Profiles:** preset or uploaded avatars.
 
-3. Core Philosophy
+**Staff and owner tools:** membership admission, user and role management, forum flag review, the Lounge review queue with adjustable thresholds, staff chat, content editors for the public pages, and site analytics.
 
-Recovery isn't a finish line.
+## How it's organized
 
-It's something you tend every day.
+```
+src/
+  App.jsx          routes: public pages, auth flows, protected community, role-gated admin
+  auth/            AuthContext (JWT session) and the sign-in panel
+  contexts/        real-time state: Lounge, Messages, Notifications, StaffChat
+  layout/          MarketingLayout (public site) and AppLayout (signed-in shell)
+  pages/
+    marketing/     public pages
+    auth/          register, verify email, reset password
+    forum/, forumthread/, Messages.jsx, profile/, CommunityHome.jsx
+    admin/         owner and staff tools
+  components/      shared UI: RequireAuth, RequireRole, bells, reactions, mentions, lounge, etc.
+```
 
-Just like a fire.
+**Access control:** `RequireAuth` and `RequireRole` hide routes in the browser, but they are only for display. The server enforces every permission: it reloads the member's account status on every request and checks role, ownership or conversation membership before returning data. Role IDs: lower is more authority (1 owner, 10 administrator, 50 moderator, 100 member).
 
-4. The Fire Metaphor
+## Running locally
 
-This was probably the biggest breakthrough.
+Requires the [server](https://github.com/emillerjones/recovery-community-server) running with a PostgreSQL database.
 
-Not:
+```bash
+npm install
+cp .env.example .env    # VITE_API=http://localhost:3000
+npm run dev             # http://localhost:5173
+```
 
-cannabis leaf
-tree
-forest
+`npm run build` writes the production build to `dist/`. `vercel.json` rewrites all paths to `index.html` so client-side routes work on refresh.
 
-Instead...
+## Stack
 
-A fire.
+React 19, React Router 7, Vite, Socket.IO client, react-toastify, Phosphor and Lucide icons, plus three.js / react-three-fiber for the illustrated scenes on the public site.
 
-People gather around it.
+## Design direction
 
-It gives warmth.
-
-It gives hope.
-
-It gives light.
-
-It has to be tended.
-
-If everyone contributes...
-
-The fire grows.
-
-5. Emotional Journey
-
-When someone first arrives...
-
-They're alone.
-
-Walking through darkness.
-
-Not scary darkness.
-
-Quiet darkness.
-
-Eventually...
-
-They see light through the trees.
-
-People talking.
-
-People laughing.
-
-A fire.
-
-That's the community.
-
-6. Logged-in Experience
-
-Everything reinforces the metaphor.
-
-Unread messages
-
-→ sparks
-
-More members online
-
-→ brighter fire
-
-Helping someone
-
-→ another log
-
-Community milestones
-
-→ larger fire
-
-Recovery streak
-
-→ your ember grows
-
-The entire product becomes
-
-Keeping the fire alive.
-
-7. Mobile Experience
-
-One of my favorite ideas.
-
-Black screen.
-
-Very subtle ember.
-
-Smoke drifting upward.
-
-Tiny glowing coals.
-
-Swipe.
-
-The fire ignites.
-
-The site comes alive.
-
-Not flashy.
-
-Ceremonial.
-
-Almost meditative.
-
-8. Brand Personality
-
-Warm.
-
-Hopeful.
-
-Quiet.
-
-Comforting.
-
-Timeless.
-
-Natural.
-
-Human.
-
-Never corporate.
-
-Never "startup."
-
-Never clinical.
-
-9. Visual Language
-
-Charcoal
-
-Forest green
-
-Warm amber
-
-Campfire orange
-
-Cream
-
-Mist
-
-Smoke
-
-Stars
-
-Soft light
-
-Wood
-
-Firelight
-
-10. Inspiration
-
-Not websites.
-
-Experiences.
-
-Walking through a forest.
-
-Finding a camp.
-
-A lighthouse.
-
-A lantern.
-
-A cabin.
-
-Friends around a bonfire.
-
-Keeping watch through the night.
-
-11. Brand Name Exploration
-Strong contenders
-
-Watchfire
-
-Bonfire
-
-Fireside
-
-Lumen
-
-Beacon
-
-Sanctuary
-
-Canopy
-
-Kindred
-
-Haven
-
-Grove
-
-Evergreen
-
-Ember
-
-Why Watchfire stood out
-
-Historically...
-
-A watchfire stayed lit through the night.
-
-It meant:
-
-People are here.
-
-You're safe.
-
-Come join us.
-
-That symbolism fits the community remarkably well.
-
-12. Slogan Exploration
-
-Community for Maintaining Recovery
-
-Recovery Happens Together
-
-Keep the Fire Alive
-
-One Fire. Many Keepers.
-
-You Don't Have to Walk Alone.
-
-Find Your People.
-
-Keep Hope Burning.
-
-Recovery is a Journey.
-
-Keep Growing.
-
-13. UX Principles
-
-The website shouldn't feel like software.
-
-It should feel like arriving somewhere.
-
-No hard edges.
-
-No loud gradients.
-
-No neon.
-
-No tech aesthetic.
-
-Instead...
-
-Warmth.
-
-Texture.
-
-Atmosphere.
-
-14. Things We Rejected
-
-Recovery With The Exit Drug as the brand name.
-
-Too long.
-
-Too difficult to say.
-
-Cannabis-first branding.
-
-Too narrow.
-
-Corporate wellness.
-
-Too generic.
-
-Forest for the sake of forest.
-
-Nature should support the story.
-
-Not become the story.
-
-15. North Star
-
-This is the line I think should end the document.
-
-The fire isn't the community.
-
-The people are.
-
-The fire is simply the light they keep alive together.
-
-I actually think this is the first document I'd put in the root of the project, alongside the README. It's no longer just brainstorming—it captures the philosophy behind the platform. Whether you ask Claude, hire a designer, or come back to this in two years, everyone starts from the same vision instead of reinventing it.
+The brand thinking behind the look and tone (a fire people gather around and tend together) is in [docs/brand-vision.md](docs/brand-vision.md).
