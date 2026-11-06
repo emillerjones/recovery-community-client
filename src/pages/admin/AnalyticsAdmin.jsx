@@ -64,6 +64,7 @@ export default function AnalyticsAdmin() {
   const [customEnd, setCustomEnd] = useState(() => dateInputValue(new Date()));
   const [eventType, setEventType] = useState("");
   const [summary, setSummary] = useState(null);
+  const [pageAudience, setPageAudience] = useState("all");
   const [events, setEvents] = useState([]);
   const [cursor, setCursor] = useState(null);
   const [hasMore, setHasMore] = useState(false);
@@ -147,7 +148,14 @@ export default function AnalyticsAdmin() {
   }, [loadMore]);
 
   const deviceTotal = summary?.devices.reduce((total, item) => total + item.sessions, 0) || 0;
-  const largestPageCount = summary?.pages[0]?.views || 1;
+  const rankedPages = useMemo(() => {
+    const countKey = pageAudience === "all" ? "views" : `${pageAudience}_views`;
+    return (summary?.pages || [])
+      .map((page) => ({ ...page, views: page[countKey] || 0 }))
+      .filter((page) => page.views > 0)
+      .sort((a, b) => b.views - a.views || a.page_key.localeCompare(b.page_key));
+  }, [summary, pageAudience]);
+  const largestPageCount = rankedPages[0]?.views || 1;
 
   return (
     <main className="analytics-admin">
@@ -186,9 +194,15 @@ export default function AnalyticsAdmin() {
           <section className="analytics-grid">
             <article className="analytics-panel">
               <div className="analytics-panel__heading"><div><Eye /><span><strong>Most visited pages</strong><small>Named main pages only</small></span></div></div>
+              <div className="analytics-audience" role="group" aria-label="Page views by login status">
+                {[["all", "All"], ["logged_out", "Logged out"], ["logged_in", "Logged in"]].map(([value, label]) => (
+                  <button key={value} type="button" aria-pressed={pageAudience === value} onClick={() => setPageAudience(value)}>{label}</button>
+                ))}
+              </div>
+              <p className="analytics-audience-note">Login status when the page was viewed.</p>
               <div className="analytics-bars">
-                {summary.pages.map((page) => <div key={page.page_key}><span>{PAGE_LABELS[page.page_key] || page.page_key}</span><div><i style={{ width: `${(page.views / largestPageCount) * 100}%` }} /></div><strong>{page.views}</strong></div>)}
-                {!summary.pages.length && <p>No page views in this period.</p>}
+                {rankedPages.map((page) => <div key={page.page_key}><span>{PAGE_LABELS[page.page_key] || page.page_key}</span><div><i style={{ width: `${(page.views / largestPageCount) * 100}%` }} /></div><strong>{page.views}</strong></div>)}
+                {!rankedPages.length && <p>No page views for this group in this period.</p>}
               </div>
             </article>
 

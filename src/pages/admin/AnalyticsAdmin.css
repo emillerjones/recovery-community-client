@@ -29,6 +29,11 @@
 .analytics-bars > div > div { overflow:hidden; height:7px; border-radius:999px; background:#eef2eb; }
 .analytics-bars i { display:block; height:100%; border-radius:inherit; background:#6f9176; }
 .analytics-bars strong { text-align:right; }
+.analytics-audience { display:flex; flex-wrap:wrap; gap:6px; margin-top:18px; }
+.analytics-audience button { min-height:44px; border:1px solid #d8dfd6; border-radius:999px; padding:8px 14px; background:transparent; color:#526057; font:700 12px Inter,sans-serif; cursor:pointer; }
+.analytics-audience button[aria-pressed="true"] { border-color:var(--aa-green); background:var(--aa-green); color:#fff; }
+.analytics-audience button:focus-visible { outline:2px solid var(--aa-green); outline-offset:3px; }
+.analytics-audience-note { margin:9px 0 0; color:#657269; font-size:12px; line-height:1.5; }
 .analytics-device-list { grid-template-columns:repeat(3,1fr); }
 .analytics-device-list > div { padding:17px; border-radius:13px; background:#f2f5ef; }
 .analytics-device-list span { display:block; text-transform:capitalize; }
