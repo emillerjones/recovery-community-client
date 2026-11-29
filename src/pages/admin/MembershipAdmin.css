@@ -32,3 +32,33 @@
 .new-code strong { font-family: monospace; font-size: 18px; letter-spacing: .08em; overflow-wrap: anywhere; }
 .new-code button { border: 0; background: rgba(255,255,255,.65); padding: 7px 10px; border-radius: 7px; cursor: pointer; }
 @media (max-width: 800px) { .membership-columns, .application-card dl { grid-template-columns: 1fr; } .membership-admin { padding: 110px 4vw 60px; } .membership-section { padding: 20px; } .application-card__identity { align-items: flex-start; flex-direction: column; } }
+.membership-sections { display:flex; gap:6px; margin-top:28px; border-bottom:1px solid #d1d9cd; }
+.membership-sections button { padding:12px 14px; border:0; border-bottom:3px solid transparent; background:transparent; color:#556451; font:inherit; font-size:.875rem; cursor:pointer; }
+.membership-sections button[aria-current] { color:#243b28; border-bottom-color:#426548; font-weight:650; }
+.membership-history { margin-top:22px; }
+.membership-history-controls { display:flex; gap:16px; margin:24px 0 12px; }
+.membership-history-controls label { display:grid; gap:7px; flex:1; font-size:.875rem; color:#465343; }
+.membership-history-controls input,.membership-history-controls select { box-sizing:border-box; width:100%; min-height:42px; padding:10px 12px; border:1px solid #c8d1c2; border-radius:8px; background:#fffdfa; font:inherit; color:#263527; }
+.membership-history-count { font-size:.8125rem; color:#596653; }
+.membership-history-row { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto; gap:18px; align-items:center; padding:20px 0; border-top:1px solid #dce0d4; }
+.membership-history-member,.membership-history-meta { display:grid; gap:6px; min-width:0; overflow-wrap:anywhere; }
+.membership-history-member > span,.membership-history-meta { font-size:.8125rem; color:#586450; line-height:1.5; }
+.membership-history-status { width:fit-content; padding:2px 8px; border-radius:20px; background:#e5e9e0; color:#42513b; font-size:.75rem; font-weight:650; }
+.membership-history-status.is-rejected { background:#f2e4df; color:#7b4336; }
+.membership-history button,.membership-answer-dialog button { min-height:40px; padding:9px 13px; border:1px solid #bdcbb6; border-radius:8px; color:#29452d; background:#fffdf8; font:inherit; font-size:.875rem; cursor:pointer; }
+.membership-history-paging { display:flex; justify-content:flex-end; align-items:center; gap:16px; margin-top:18px; font-size:.8125rem; }
+.membership-history button:disabled { opacity:.4; cursor:default; }
+.membership-answer-dialog { box-sizing:border-box; width:min(720px,calc(100vw - 32px)); max-height:calc(100dvh - 40px); padding:0; border:1px solid #d5ddcf; border-radius:18px; background:#faf9f5; color:#1b221c; box-shadow:0 24px 90px #15241b55; font-family:Inter,sans-serif; }
+.membership-answer-dialog::backdrop { background:#12251bbb; }
+.membership-answer-panel { padding:28px; }
+.membership-answer-panel header { display:flex; align-items:flex-start; justify-content:space-between; gap:18px; border-bottom:1px solid #d9dfd2; padding-bottom:18px; }
+.membership-answer-panel header span { font-size:.8125rem; color:#587051; }
+.membership-answer-panel h2 { margin:8px 0; font:500 1.8rem Fraunces,serif; overflow-wrap:anywhere; }
+.membership-answer-panel header p { margin:0; font-size:.875rem; color:#586450; overflow-wrap:anywhere; }
+.membership-answer-details { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin:24px 0; }
+.membership-answer-details dt { color:#596653; font-size:.8125rem; }
+.membership-answer-details dd { margin:5px 0 0; font-size:.875rem; line-height:1.5; overflow-wrap:anywhere; }
+.membership-original-answers h3 { margin:26px 0 10px; font-size:1rem; line-height:1.5; color:#30482e; }
+.membership-original-answers p { margin:0; white-space:pre-wrap; overflow-wrap:anywhere; font-size:1rem; line-height:1.75; }
+.membership-sections button:focus-visible,.membership-history :focus-visible,.membership-answer-dialog :focus-visible { outline:2px solid #507b58; outline-offset:3px; }
+@media(max-width:600px) { .membership-history-controls { flex-direction:column; } .membership-history-row { grid-template-columns:1fr; gap:12px; } .membership-history-row > button { justify-self:start; } .membership-answer-panel { padding:20px; } .membership-answer-details { grid-template-columns:1fr; } .membership-history-paging { justify-content:space-between; gap:8px; } }

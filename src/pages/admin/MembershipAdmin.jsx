@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "../../auth/AuthContext";
 import "./MembershipAdmin.css";
+import ApplicationHistory from "./ApplicationHistory";
 
 const API = import.meta.env.VITE_API;
 
@@ -19,6 +20,7 @@ export default function MembershipAdmin() {
   const [notice, setNotice] = useState("");
   const [loading, setLoading] = useState(true);
   const [newCode, setNewCode] = useState("");
+  const [section, setSection] = useState("pending");
 
   const authHeaders = useCallback((json = false) => ({
     Authorization: `Bearer ${token}`,
@@ -115,6 +117,9 @@ export default function MembershipAdmin() {
     <main className="membership-admin">
       <header><span>Owner and administrator tools</span><h1>Membership admissions</h1><p>Review new members and manage the two ways people can bypass manual approval.</p></header>
       {notice && <div className="membership-notice" role="status">{notice}<button onClick={() => setNotice("")}>×</button></div>}
+      <nav className="membership-sections" aria-label="Membership admissions sections"><button aria-current={section === "pending" ? "page" : undefined} onClick={() => setSection("pending")}>Pending applications</button><button aria-current={section === "history" ? "page" : undefined} onClick={() => setSection("history")}>Application history</button></nav>
+
+      {section === "history" ? <ApplicationHistory token={token} /> : <>
 
       <section className="membership-section">
         <div className="membership-section__title"><h2>Pending applications</h2><span>{applications.length}</span></div>
@@ -141,6 +146,7 @@ export default function MembershipAdmin() {
           <div className="membership-list">{codes.map((code) => <div key={code.code_id}><span><strong>{code.name}</strong><small>{code.use_count}{code.max_uses ? ` / ${code.max_uses}` : ""} uses · expires {new Date(code.expires_at).toLocaleDateString()}</small></span><button onClick={() => toggleCode(code)}>{code.active ? "Disable" : "Enable"}</button></div>)}</div>
         </section>
       </div>
+      </>}
     </main>
   );
 }
