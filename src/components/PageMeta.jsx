@@ -73,6 +73,7 @@ const PRIVATE_TITLES = {
   "/admin/faq-editor": "Edit FAQ",
   "/admin/stats": "Community Stats",
   "/admin/membership": "Admissions",
+  "/admin/email-alerts": "Email alerts",
   "/admin/users": "Manage Users",
   "/admin/forum-flags": "Flagged Content",
 };

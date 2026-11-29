@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "./AuthContext";
 import "./AuthPanel.css";
 
@@ -16,6 +16,7 @@ import "./AuthPanel.css";
 export default function AuthPanel({ mode, onClose, onSwitchMode }) {
   const { login, register } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
   const [submittedEmail, setSubmittedEmail] = useState("");
@@ -84,7 +85,9 @@ export default function AuthPanel({ mode, onClose, onSwitchMode }) {
       } else if (isLogin) {
         await login({ email, password });
         onClose();
-        navigate("/today", { state: { justLoggedIn: true } });
+        const from = location.state?.from;
+        const destination = typeof from === "string" && from.startsWith("/") && !from.startsWith("//") && Array.from(from).every(character => character.charCodeAt(0) >= 32 && character !== "\\") && !/^\/(login|register)(?:[/?#]|$)/.test(from) ? from : "/today";
+        navigate(destination, { replace: true, state: { justLoggedIn: true } });
       } else {
         const username = data.get("username");
         await register({ username, email, password });

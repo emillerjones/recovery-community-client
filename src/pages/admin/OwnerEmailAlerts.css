@@ -1,0 +1,264 @@
+.owner-email-page {
+  box-sizing: border-box;
+  max-width: 1120px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: 140px 5vw 80px;
+  color: #233626;
+  font-family: Inter, sans-serif;
+}
+.owner-email-page > header > span {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.6875rem;
+  color: #62775b;
+  font-weight: 700;
+}
+.owner-email-page h1 {
+  font:
+    500 clamp(2rem, 4vw, 3rem) / 1.15 Fraunces,
+    serif;
+  margin: 10px 0;
+}
+.owner-email-page h2 {
+  font:
+    500 1.4rem/1.3 Fraunces,
+    serif;
+  margin: 0 0 12px;
+}
+.owner-email-page p {
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: #607158;
+}
+.owner-email-page > header > a {
+  display: inline-block;
+  margin-top: 5px;
+  color: #375c3b;
+  font-size: 0.875rem;
+}
+.owner-email-panel {
+  margin-top: 26px;
+  padding: 26px;
+  border: 1px solid #d7dfcf;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #f5f6ef, #fdfbf6);
+  box-shadow: 0 10px 30px #23362208;
+}
+.owner-email-page button {
+  min-height: 40px;
+  padding: 9px 13px;
+  border: 1px solid #becdb5;
+  border-radius: 8px;
+  background: #fffdf8;
+  color: #305235;
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+.owner-email-page button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.owner-email-table-scroll {
+  overflow: auto;
+  margin: 20px -5px 0;
+}
+.owner-email-page table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 620px;
+  font-size: 0.875rem;
+}
+.owner-email-page th,
+.owner-email-page td {
+  padding: 16px 12px;
+  border-bottom: 1px solid #dae2d3;
+}
+.owner-email-page thead th {
+  vertical-align: top;
+  text-align: center;
+  font-weight: 500;
+}
+.owner-email-page thead th:first-child,
+.owner-email-page tbody th {
+  text-align: left;
+  width: 40%;
+  font-weight: 550;
+}
+.owner-email-page thead strong {
+  display: block;
+  margin-top: 7px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  max-width: 220px;
+}
+.owner-email-page thead span {
+  color: #587050;
+  font-size: 0.75rem;
+}
+.owner-email-page td {
+  text-align: center;
+}
+.owner-email-page input[type="checkbox"] {
+  width: 21px;
+  height: 21px;
+  accent-color: #3b6b43;
+  cursor: pointer;
+}
+.owner-email-check {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+.owner-email-inboxes {
+  display: none;
+}
+.owner-email-save {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-top: 20px;
+}
+.owner-email-save span {
+  color: #66765e;
+  font-size: 0.8125rem;
+}
+.owner-email-save button {
+  background: #304e35;
+  color: white;
+  border-color: #304e35;
+}
+.owner-email-rules ul {
+  padding-left: 20px;
+  margin: 0;
+  color: #596b51;
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+.owner-email-rules li + li {
+  margin-top: 10px;
+}
+.owner-email-tests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.owner-email-tests button {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.owner-email-delivery-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.owner-email-delivery-heading h2 {
+  margin: 0;
+}
+.owner-email-deliveries article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 18px;
+  padding: 16px 0;
+  border-top: 1px solid #d6dfcd;
+}
+.owner-email-deliveries article > div {
+  display: grid;
+  gap: 5px;
+  overflow-wrap: anywhere;
+}
+.owner-email-deliveries strong {
+  font-size: 0.875rem;
+}
+.owner-email-deliveries span,
+.owner-email-deliveries small {
+  font-size: 0.75rem;
+  color: #63735b;
+}
+.owner-email-state {
+  align-self: start;
+  padding: 4px 8px;
+  border: 1px solid #cfdbc5;
+  border-radius: 20px;
+  background: #eaf0e4;
+  text-transform: capitalize;
+}
+.owner-email-state.is-failed {
+  background: #f4e7df;
+  border-color: #e3c9b7;
+}
+.owner-email-delivery-note {
+  grid-column: 1/-1;
+}
+.owner-email-error,
+.owner-email-notice {
+  padding: 15px;
+  border-radius: 10px;
+  background: #f4e7df;
+}
+.owner-email-notice {
+  background: #e5edde;
+}
+.owner-email-page :focus-visible {
+  outline: 2px solid #537f56;
+  outline-offset: 3px;
+}
+@media (max-width: 650px) {
+  .owner-email-page {
+    padding: 110px 4vw 50px;
+  }
+  .owner-email-panel {
+    padding: 18px;
+  }
+  .owner-email-save,
+  .owner-email-delivery-heading {
+    flex-wrap: wrap;
+  }
+  .owner-email-tests {
+    flex-direction: column;
+  }
+  .owner-email-page table {
+    min-width: 0;
+    table-layout: fixed;
+    font-size: 0.8125rem;
+  }
+  .owner-email-page th,
+  .owner-email-page td {
+    padding: 8px 3px;
+  }
+  .owner-email-page thead th:first-child,
+  .owner-email-page tbody th {
+    width: 54%;
+    overflow-wrap: anywhere;
+  }
+  .owner-email-page thead strong {
+    display: none;
+  }
+  .owner-email-page thead span {
+    font-size: 0.6875rem;
+  }
+  .owner-email-inboxes {
+    display: grid;
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .owner-email-inboxes > div {
+    display: grid;
+    gap: 4px;
+  }
+  .owner-email-inboxes span {
+    font-size: 0.6875rem;
+    color: #63765b;
+  }
+  .owner-email-inboxes strong {
+    font-size: 0.75rem;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+}

@@ -64,6 +64,7 @@ const ADMIN_LINKS = [
   { to: "/admin/stats", label: "Stats", description: "Private community activity", icon: BarChart3, ownerOnly: true },
   { to: "/admin/users", label: "Users", description: "Roles and member accounts", icon: UsersRound },
   { to: "/admin/membership", label: "Admissions", description: "Applications and invite codes", icon: UserCheck },
+  { to: "/admin/email-alerts", label: "Email alerts", description: "Your inbox preferences and deliveries", icon: Mail, ownerOnly: true },
   { to: "/admin/forum-flags", label: "Flagged", description: "Review reported forum content", icon: Flag },
   { to: "/admin/lounge-review", label: "Lounge AI Review", description: "Review automated Lounge concerns", icon: Flag },
 ];

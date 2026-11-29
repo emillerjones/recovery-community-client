@@ -6,7 +6,7 @@ export default function RequireAuth({ children }) {
   const location = useLocation();
 
   if (!token || !user) {
-    return <Navigate to="/" replace state={{ from: location.pathname }} />;
+    return <Navigate to="/login" replace state={{ from: location.pathname + location.search + location.hash }} />;
   }
 
   return children;

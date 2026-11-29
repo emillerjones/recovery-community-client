@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import {
   ArrowRight,
   Activity,
@@ -22,6 +22,7 @@ import { useNotifications } from "../contexts/NotificationsContext";
 import ForumComposerModal from "./forum/ForumComposerModal";
 import { getLoungeActivity } from "../utils/loungeActivity";
 import "./CommunityHome.css";
+import OwnerOverview from "../components/OwnerOverview";
 
 const API = import.meta.env.VITE_API;
 
@@ -70,6 +71,12 @@ function notificationPath(notification) {
 export default function CommunityHome() {
   const { token, user } = useAuth();
   const { status: loungeStatus, openLounge } = useLounge();
+  const [searchParams,setSearchParams] = useSearchParams();
+  useEffect(()=>{
+    if(searchParams.get("openLounge")!=="1") return;
+    openLounge();
+    const next=new URLSearchParams(searchParams);next.delete("openLounge");setSearchParams(next,{replace:true});
+  },[searchParams,setSearchParams,openLounge]);
   const { unreadCount: unreadMessages } = useMessages();
   const { unreadCount: unreadNotifications, notifications, fetchNotifications } = useNotifications();
   const [announcements, setAnnouncements] = useState([]);
@@ -169,6 +176,7 @@ export default function CommunityHome() {
           <span className="community-home__caught-up">{totalUnread ? `${totalUnread} things waiting for you` : "You’re all caught up"}</span>
         </section>
 
+        {user?.role_id === 1 && <OwnerOverview />}
         <div className="community-home__layout">
           <div className="community-home__feed">
             <button className="community-home__composer" type="button" onClick={() => setComposerOpen(true)}>

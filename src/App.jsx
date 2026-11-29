@@ -33,6 +33,7 @@ import RequireAuth from "./components/RequireAuth";
 import VerifyEmail from "./pages/auth/VerifyEmail";
 import ResetPassword from "./pages/auth/ResetPassword";
 import MembershipAdmin from "./pages/admin/MembershipAdmin";
+import OwnerEmailAlerts from "./pages/admin/OwnerEmailAlerts";
 import Profile from "./pages/profile/Profile";
 import AnalyticsAdmin from "./pages/admin/AnalyticsAdmin";
 import FAQAdmin from "./pages/admin/FAQAdmin";
@@ -130,6 +131,7 @@ export default function App() {
             </RequireRole>
           }
         />
+        <Route path="/admin/email-alerts" element={<RequireRole maxRoleId={1}><OwnerEmailAlerts /></RequireRole>} />
         <Route
           path="/admin/users"
           element={
