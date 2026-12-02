@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import "./OurStory.css";
+import { getPrerenderedContent } from "../../utils/prerenderedContent";
 
 function OurStoryContent({ content }) {
   return (
@@ -47,7 +48,7 @@ function OurStoryContent({ content }) {
 }
 
 export default function OurStory() {
-  const [content, setContent] = useState(null);
+  const [content, setContent] = useState(() => getPrerenderedContent("/api/ourstory"));
   const [error, setError] = useState("");
   useEffect(() => {
     const controller = new AbortController();

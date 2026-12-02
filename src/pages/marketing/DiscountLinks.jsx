@@ -15,6 +15,7 @@ import {
   Shirt,
 } from "lucide-react";
 import "./DiscountLinks.css";
+import { getPrerenderedContent } from "../../utils/prerenderedContent";
 
 const API = import.meta.env.VITE_API;
 const ICONS = { candy: Candy, cable: Cable, leaf: Leaf, package: PackageCheck, shirt: Shirt };
@@ -70,7 +71,7 @@ function CopyCodeButton({ code }) {
 }
 
 export default function DiscountLinks() {
-  const [content, setContent] = useState(null);
+  const [content, setContent] = useState(() => getPrerenderedContent("/api/discount2"));
   const [error, setError] = useState("");
 
   useEffect(() => {

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useOutletContext } from "react-router-dom";
 import "./Resources.css";
+import { getPrerenderedContent } from "../../utils/prerenderedContent";
 
 const API = import.meta.env.VITE_API;
 
@@ -188,7 +189,7 @@ function ResourceAtlas({ activeIndex, groups }) {
 }
 
 export default function Resources() {
-  const [content, setContent] = useState(null);
+  const [content, setContent] = useState(() => getPrerenderedContent("/api/resources"));
   const [error, setError] = useState("");
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {

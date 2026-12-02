@@ -21,6 +21,7 @@ import communityIcon from "../../assets/icons/community.png";
 import hopeIcon from "../../assets/icons/hope.png";
 import "./Home.css";
 import "./HomeContent.css";
+import { getPrerenderedContent } from "../../utils/prerenderedContent";
 
 const API = import.meta.env.VITE_API;
 
@@ -67,7 +68,7 @@ const PROVIDES = [
 ];
 
 export default function Home() {
-  const [content, setContent] = useState(null);
+  const [content, setContent] = useState(() => getPrerenderedContent("/api/home"));
   const [error, setError] = useState("");
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {

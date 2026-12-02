@@ -1,58 +1,9 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { DEFAULT_DESCRIPTION, PUBLIC_PAGES, SITE_NAME, pageUrl } from "../seo/publicPages";
 
-const SITE_NAME = "Recovery With The Exit Drug";
-const SITE_URL = "https://www.recoverywiththeexitdrug.org";
-const DEFAULT_DESCRIPTION = "A cannabis-inclusive recovery community for people who are California sober or using cannabis as an exit drug from alcohol, opioids, and other substances. Peer support, resources, and real recovery stories.";
-
-// Public pages: Google may index these, and each gets its own description.
-// Keep this list in sync with public/sitemap.xml.
-const PUBLIC_PAGES = {
-  "/": {
-    title: "Cannabis-Inclusive Recovery Support",
-    description: DEFAULT_DESCRIPTION,
-  },
-  "/ourstory": {
-    title: "Our Story",
-    description: "How Recovery With The Exit Drug began, and more than a decade of pioneering cannabis-inclusive recovery support since 2013.",
-  },
-  "/community": {
-    title: "Inside the Community",
-    description: "See what membership includes: a private, moderated forum for cannabis-friendly recovery, direct messages, and peer support from people who understand California sober living.",
-  },
-  "/stories": {
-    title: "Recovery Stories",
-    description: "Real recovery stories from people who used cannabis as an exit drug, shared in their own words. Experiences of Cali sober living, harm reduction, and survival.",
-  },
-  "/guidelines": {
-    title: "Community Guidelines",
-    description: "The shared values and guidelines that keep our cannabis-inclusive recovery community safe, respectful, and supportive for every member.",
-  },
-  "/resources": {
-    title: "Recovery Resources",
-    description: "Cannabis-friendly recovery resources: cannabis substitution and harm reduction, alcohol- and opioid-specific information, personal accounts, and research on safety.",
-  },
-  "/faq": {
-    title: "Frequently Asked Questions",
-    description: "Who our cannabis-inclusive recovery community is for, how it fits alongside AA and NA, whether cannabis substitution is legal, privacy, and how to join.",
-  },
-  "/discountlinks": {
-    title: "Discount Links",
-    description: "Discount codes from community partners that support Recovery With The Exit Drug and cannabis-friendly recovery.",
-  },
-  "/donate": {
-    title: "Support the Community",
-    description: "Help keep Recovery With The Exit Drug free for members. Support our cannabis-inclusive recovery community with a monetary gift.",
-  },
-  "/contact": {
-    title: "Contact Us",
-    description: "Get in touch with the Recovery With The Exit Drug team with questions about the community, partnerships, or cannabis-inclusive recovery support.",
-  },
-  "/privacy": {
-    title: "Privacy Policy",
-    description: "How Recovery With The Exit Drug collects, uses, and protects member information.",
-  },
-};
+// Public pages (indexable, each with its own description) live in
+// src/seo/publicPages.js, shared with the build-time prerender.
 
 // Private pages keep a tab title but are marked noindex.
 const PRIVATE_TITLES = {
@@ -120,7 +71,7 @@ export default function PageMeta() {
       || (/^\/messages\/[^/]+$/.test(path) ? "Messages" : null);
     const title = page ? `${page} | ${SITE_NAME}` : SITE_NAME;
     const description = publicPage?.description || DEFAULT_DESCRIPTION;
-    const url = publicPage ? SITE_URL + (path === "/" ? "/" : path) : null;
+    const url = publicPage ? pageUrl(path) : null;
 
     document.title = title;
     setMeta("description", description);

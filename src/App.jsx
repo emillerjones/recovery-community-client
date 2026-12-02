@@ -1,49 +1,48 @@
+import { lazy, Suspense } from "react";
 import { Navigate, Routes, Route } from "react-router-dom";
 import Home from "./pages/marketing/Home";
-import OurStoryAdmin from "./pages/admin/OurStoryAdmin";
-import HomeAdmin from "./pages/admin/HomeAdmin";
-import GuidelinesAdmin from "./pages/admin/GuidelinesAdmin";
 import Community from "./pages/marketing/Community";
 import DiscountLinks from "./pages/marketing/DiscountLinks";
 import Guidelines from "./pages/marketing/Guidelines";
 import Stories from "./pages/marketing/Stories";
 import OurStory from "./pages/marketing/OurStory";
 import Contact from "./pages/marketing/Contact";
-import CommunityHome from "./pages/CommunityHome";
-
-import Register from "./pages/auth/Register";
-
-
-
-import UserManagement from "./pages/admin/UserManagement";
-import ForumFlags from "./pages/admin/ForumFlags";
-import LoungeModeration from "./pages/admin/LoungeModeration";
 import RequireRole from "./components/RequireRole";
 import MarketingLayout from "./layout/MarketingLayout";
 import AppLayout from "./layout/AppLayout";
 import Resources from "./pages/marketing/Resources";
-import ResourcesAdmin from "./pages/admin/ResourcesAdmin";
 import MonetaryGifts from "./pages/marketing/MonetaryGifts";
 import FAQ from "./pages/marketing/FAQ";
 import Privacy from "./pages/marketing/Privacy";
-import Forum from "./pages/forum/Forum";
-import ForumThread from "./pages/forumthread/ForumThread";
-import Messages from "./pages/Messages";
 import RequireAuth from "./components/RequireAuth";
-import VerifyEmail from "./pages/auth/VerifyEmail";
-import ResetPassword from "./pages/auth/ResetPassword";
-import MembershipAdmin from "./pages/admin/MembershipAdmin";
-import OwnerEmailAlerts from "./pages/admin/OwnerEmailAlerts";
-import Profile from "./pages/profile/Profile";
-import AnalyticsAdmin from "./pages/admin/AnalyticsAdmin";
-import FAQAdmin from "./pages/admin/FAQAdmin";
-import DiscountAdmin from "./pages/admin/DiscountAdmin";
 
-
-
+// Marketing pages load up front: they are prerendered, and React must draw
+// them at once to replace that HTML without a gap. Member, admin and auth
+// pages load on first visit, so public visitors don't download them.
+const OurStoryAdmin = lazy(() => import("./pages/admin/OurStoryAdmin"));
+const HomeAdmin = lazy(() => import("./pages/admin/HomeAdmin"));
+const GuidelinesAdmin = lazy(() => import("./pages/admin/GuidelinesAdmin"));
+const CommunityHome = lazy(() => import("./pages/CommunityHome"));
+const Register = lazy(() => import("./pages/auth/Register"));
+const UserManagement = lazy(() => import("./pages/admin/UserManagement"));
+const ForumFlags = lazy(() => import("./pages/admin/ForumFlags"));
+const LoungeModeration = lazy(() => import("./pages/admin/LoungeModeration"));
+const ResourcesAdmin = lazy(() => import("./pages/admin/ResourcesAdmin"));
+const Forum = lazy(() => import("./pages/forum/Forum"));
+const ForumThread = lazy(() => import("./pages/forumthread/ForumThread"));
+const Messages = lazy(() => import("./pages/Messages"));
+const VerifyEmail = lazy(() => import("./pages/auth/VerifyEmail"));
+const ResetPassword = lazy(() => import("./pages/auth/ResetPassword"));
+const MembershipAdmin = lazy(() => import("./pages/admin/MembershipAdmin"));
+const OwnerEmailAlerts = lazy(() => import("./pages/admin/OwnerEmailAlerts"));
+const Profile = lazy(() => import("./pages/profile/Profile"));
+const AnalyticsAdmin = lazy(() => import("./pages/admin/AnalyticsAdmin"));
+const FAQAdmin = lazy(() => import("./pages/admin/FAQAdmin"));
+const DiscountAdmin = lazy(() => import("./pages/admin/DiscountAdmin"));
 
 export default function App() {
   return (
+    <Suspense fallback={null}>
     <Routes>
       {/* Registration is a full application, so it gets room to breathe instead
           of using the compact login drawer. All three signup flows use it. */}
@@ -151,5 +150,6 @@ export default function App() {
         {/* future: /community, /chat, /journal, /profile */}
       </Route>
     </Routes>
+    </Suspense>
   );
 }

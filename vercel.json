@@ -1,9 +1,16 @@
 {
   "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
+    { "source": "/ourstory", "destination": "/_pages/ourstory.html" },
+    { "source": "/community", "destination": "/_pages/community.html" },
+    { "source": "/stories", "destination": "/_pages/stories.html" },
+    { "source": "/guidelines", "destination": "/_pages/guidelines.html" },
+    { "source": "/resources", "destination": "/_pages/resources.html" },
+    { "source": "/faq", "destination": "/_pages/faq.html" },
+    { "source": "/discountlinks", "destination": "/_pages/discountlinks.html" },
+    { "source": "/donate", "destination": "/_pages/donate.html" },
+    { "source": "/contact", "destination": "/_pages/contact.html" },
+    { "source": "/privacy", "destination": "/_pages/privacy.html" },
+    { "source": "/(.*)", "destination": "/_app.html" }
   ],
   "headers": [
     {

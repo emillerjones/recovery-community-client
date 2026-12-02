@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useOutletContext } from "react-router-dom";
 import "./FAQ.css";
+import { getPrerenderedContent } from "../../utils/prerenderedContent";
 
 const API = import.meta.env.VITE_API;
 
@@ -68,7 +69,7 @@ function useActiveChapter(ids) {
 
 export default function FAQ() {
   const { onRegister } = useOutletContext();
-  const [content, setContent] = useState(null);
+  const [content, setContent] = useState(() => getPrerenderedContent("/api/faq2"));
   const [error, setError] = useState("");
   const [query, setQuery] = useState("");
 

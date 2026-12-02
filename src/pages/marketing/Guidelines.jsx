@@ -13,6 +13,7 @@ import {
   UsersRound,
 } from "lucide-react";
 import "./Guidelines.css";
+import { getPrerenderedContent } from "../../utils/prerenderedContent";
 
 const API = import.meta.env.VITE_API;
 const ICONS = { LockKeyhole, Heart, UsersRound, MegaphoneOff, Ban, MessageCircle, Image, ShieldCheck };
@@ -42,7 +43,7 @@ function useActiveGuideline(ids) {
 
 
 export default function Guidelines() {
-  const [content, setContent] = useState(null);
+  const [content, setContent] = useState(() => getPrerenderedContent("/api/guidelines"));
   const [error, setError] = useState("");
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
